@@ -2,7 +2,7 @@
 
 Create a Discord application and bot in the Developer Portal. Enable Server Members Intent and Message Content Intent. Invite scopes: `bot`, `applications.commands`.
 
-Recommended bot permissions: View Channels, Send Messages, Embed Links, Read Message History, Manage Messages, Ban Members, Kick Members, Moderate Members and Manage Roles.
+Recommended bot permissions: View Channels, Send Messages, Embed Links, Read Message History, Manage Messages, Ban Members, Kick Members, Moderate Members, Manage Roles and Manage Channels.
 
 Place the bot role above the muted role and members it must moderate, but below owner/admin roles. Discord role hierarchy still applies.
 
@@ -19,7 +19,7 @@ Channel IDs:
 - `STATS_CHANNEL_ID`: one message continuously edited with active flight count.
 - `STATS_REPORT_CHANNEL_ID`: scheduled daily summary.
 
-Create the muted role manually. Atlas applies role-specific channel overwrites to deny text messages, reactions, thread messages, voice speaking and streaming. It also deletes GIFs/emojis and enforces a per-user/per-channel cooldown. Category overrides, private channels and explicit member overrides can affect permissions. Review channel permissions after creating the role. Atlas does not create or reorder server roles.
+Create the muted role manually. Atlas applies role-specific channel overwrites to deny reactions and external emojis/stickers, and to prevent voice speaking/streaming. Muted members can still send text, but GIFs/emojis are deleted and a per-user/per-channel cooldown is enforced. Category overrides, private channels and explicit member overrides can affect permissions. Review channel permissions after creating the role. Atlas does not create or reorder server roles.
 
 Run:
     npm install
