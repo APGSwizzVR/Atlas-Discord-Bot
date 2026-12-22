@@ -1,0 +1,14 @@
+services:
+  atlas-bot:
+    build: .
+    container_name: atlas-discord-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - atlas-data:/app/data
+      - atlas-backups:/app/backups
+    init: true
+
+volumes:
+  atlas-data:
+  atlas-backups:
