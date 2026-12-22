@@ -2,7 +2,7 @@ import 'dotenv/config';
 import path from 'node:path';
 const list = v => (v || '').split(',').map(x => x.trim()).filter(Boolean);
 const num = (v, d, min=0) => { const n=Number(v); return Number.isFinite(n)&&n>=min?n:d; };
-const url = v => v?.trim() ? v.trim().replace(/\\/+$/,'') : null;
+const url = v => v?.trim() ? v.trim().replace(/\/+$/,'') : null;
 export const cfg = Object.freeze({
  token:process.env.DISCORD_TOKEN?.trim(), clientId:process.env.DISCORD_CLIENT_ID?.trim(), guildId:process.env.DISCORD_GUILD_ID?.trim(),
  adminRoles:list(process.env.ADMIN_ROLE_IDS), moderatorRoles:list(process.env.MODERATOR_ROLE_IDS), staffRoles:list(process.env.STAFF_ROLE_IDS),
@@ -16,7 +16,7 @@ export const cfg = Object.freeze({
  robloxHealthPath:process.env.ATLAS_API_ROBLOX_HEALTH_PATH||'/v1/roblox/health',
  dataDir:path.resolve(process.env.DATA_DIR||'./data'), backupDir:path.resolve(process.env.BACKUP_DIR||'./backups'),
  backupIntervalMs:num(process.env.BACKUP_INTERVAL_HOURS,24,1)*3600000, muteCooldown:num(process.env.MUTE_MESSAGE_COOLDOWN_SECONDS,8,1),
- blockGifs:process.env.MUTE_BLOCK_GIFS!=='false', blockEmoji:process.env.MUTE_BLOCK_EMOJI!=='false', maxPurge:Math.min(100,num(process.env.MAX_PURGE_AMOUNT,100,1))
+ blockGifs:process.env.MUTE_BLOCK_GIFS!=='false', blockEmoji:process.env.MUTE_BLOCK_EMOJI!=='false', maxPurge:Math.max(2,Math.min(100,num(process.env.MAX_PURGE_AMOUNT,100,2)))
 });
 export function validateConfig(){
  const missing=['DISCORD_TOKEN','DISCORD_CLIENT_ID','DISCORD_GUILD_ID'].filter(k=>!process.env[k]?.trim());
