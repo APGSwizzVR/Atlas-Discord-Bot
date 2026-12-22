@@ -40,12 +40,21 @@ async function setMuted(guild, member, enabled) {
   const role = await guild.roles.fetch(cfg.muteRoleId).catch(()=>null);
   if (!role) throw Error('The configured muted role does not exist.');
   if (guild.members.me.roles.highest.comparePositionTo(role) <= 0) throw Error('The bot role must be above the muted role.');
+  await guild.channels.fetch();
+  const failedChannels = [];
   for (const channel of guild.channels.cache.values()) {
     if (!channel.permissionOverwrites?.edit) continue;
     const overwrite = channel.isVoiceBased()
       ? {Speak:enabled ? false : null, Stream:enabled ? false : null}
-      : {SendMessages:enabled ? false : null, AddReactions:enabled ? false : null, SendMessagesInThreads:enabled ? false : null};
-    await channel.permissionOverwrites.edit(role,overwrite).catch(()=>null);
+      : {AddReactions:enabled ? false : null, UseExternalEmojis:enabled ? false : null, UseExternalStickers:enabled ? false : null};
+    try {
+      await channel.permissionOverwrites.edit(role,overwrite);
+    } catch {
+      failedChannels.push(channel.name);
+    }
+  }
+  if (failedChannels.length) {
+    throw Error('Could not update muted-role permissions in: ' + failedChannels.slice(0,5).join(', ') + '. Give the bot Manage Channels permission.');
   }
   if (enabled) await member.roles.add(role,'Atlas mute');
   else await member.roles.remove(role,'Atlas unmute');
